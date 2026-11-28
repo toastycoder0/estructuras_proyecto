@@ -1,0 +1,27 @@
+# Entornos virtuales (donde se instalan tus librerías)
+venv/
+.venv/
+env/
+.env/
+
+# Archivos de variables de entorno (claves API, contraseñas)
+.env
+.env.local
+
+# Caché y archivos compilados de Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Distribución y empaquetado
+build/
+dist/
+*.egg-info/
+
+# Entornos de desarrollo (IDEs)
+.vscode/
+.idea/
+
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db

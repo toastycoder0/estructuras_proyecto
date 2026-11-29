@@ -1,90 +1,39 @@
-import os 
-import networkx as nx
-import matplotlib.pyplot as plt
+import os
+from matplotlib import plt 
 os.system("cls")
-G = nx.Graph()
+class Nodo:
+    def __init__(self, nombre):
+        self.nombre = nombre  
+        self.conexiones = []
 
-G.add_weighted_edges_from(
-    [
-    ("A", "B", 4),
-    ("A", "C", 3),
-    ("B", "C", 2),
-    ("B", "D", 5),
-    ("C", "D", 3),
-    ("C", "E", 6),
-    ("D", "E", 2),
-    ("D", "F", 4),
-    ("E", "F", 3),
-    ("E", "G", 5),
-    ("F", "H", 2),
-    ("G", "H", 3)
-    ]
-)
-print("CONEXIONES DE GRAFO")
-for origen, destino, datos in G.edges(data=True):
-    print(origen, "-", destino,
-        "Distacia:", datos["weight"], "Km")
+class Grafo:
+    def __init__(self):
+        self.nodos = {}
 
-incio = input("\nCiudad de Origen (A-H): ").upper()
-final = input("Ciudad de destino (A-H): ").upper()
-try:
-    ruta = nx.dijkstra_path(
-        G,
-        source= incio,
-        target= final,
-        weight= "weight"
-    )
-    distancia = nx.dijkstra_path_length(
-        G,
-        source= incio,
-        target= final,
-        weight="weight"
-    )
-    print("\nResultado de dijkstra")
-    print("Ruta mas corta: ", "->".join(ruta))
-    print("Distancia total:", distancia, "Km")
+    def nodo(self, nombre):
+        if nombre not in self.nodos:
+            self.nodos[nombre] = Nodo(nombre)
 
-    posiciones= nx.spring_layout(G, seed=42)
+    def aristas(self, origen, destino, distancia):
+        self.nodo(origen)
+        self.nodo(destino)
+        nodo_origen = self.nodos[origen]
+        nodo_destino = self.nodos[destino]
+        nodo_origen.conexiones.append((nodo_destino, nodo_origen))
+        nodo_destino.conexiones.append((nodo_origen, nodo_destino))
 
-    plt.figure(figsize=(10,7))
-    nx.draw_networkx_nodes(
-        G, posiciones,
-        node_color="lightblue",
-        node_size=1800
-    )
-    #aristas
-    nx.draw_networkx_edges(
-        G, posiciones,
-        edge_color = "gray",
-        width = 2
-    )
-    #etiquetas
-    nx.draw_networkx_labels(
-        G, posiciones,
-        font_size= 12,
-        font_weight= "bold"
-    )
-    #etiquetas de las distancias
-    etiqueta = nx.get_edge_attributes(
-        G, "weight"
-    )
-    arista_ruta = list(zip(ruta, ruta[1:]))
+    def conxecciones(self):
+        for nombre, nodo in self.nodos.items():
+            for vecino, distancia in nodo.conxecciones:
+                if nombre < vecino.nombre:
+                    print(f"""
+{nombre} - {vecino.nombre} 
+distancia: {distancia} km""")
 
-    nx.draw_networkx_edges(
-        G, posiciones,
-        edgelist = arista_ruta,
-        edge_color= "red",
-        width = 4
-    )
+    def dijkstra(self, inicio, final):
+        if inicio not in self.nodos or final not in self.nodos:
+            return None, None
+        distancia = {}
+        anteriores = {}
+        pendientes = {}
 
-    plt.title(
-        f"Ruta mas corta: {incio} a {final}"
-    )
-    plt.axis("off")
-    plt.show()
-
-
-except nx.NodeNotFound:
-    print("Error: La ciudad no existe en el grafo.")
-except nx.NetworkXNoPath:
-    print("No existe una ruta entre las cuidades.")

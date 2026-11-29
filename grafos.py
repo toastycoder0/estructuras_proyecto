@@ -35,5 +35,46 @@ distancia: {distancia} km""")
             return None, None
         distancia = {}
         anteriores = {}
-        pendientes = {}
+        pendientes = []
+        for nombre in self.nodos:
+            distancia[nombre] = float("inf")
+        distancia[inicio] = 0
+        pendientes.append(inicio)
+        while pendientes:
+            actual =   min(pendientes, key=lambda x: distancia[x])
+            pendientes.remove(actual)
+
+            if actual == final:
+                break
+
+            nodo_actual = self.nodos[actual]
+
+            for vecino, peso in nodo_actual.conexiones:
+
+                nueva_distancia = distancia[actual] + peso
+
+                if nueva_distancia < distancia[vecino.nombre]:
+
+                    distancia[vecino.nombre] = nueva_distancia
+                    anteriores[vecino.nombre] = actual
+
+                    if vecino.nombre not in pendientes:
+                        pendientes.append(vecino.nombre)
+
+        if distancia[final] == float("inf"):
+            return None, None
+
+        ruta = []
+        actual = final
+
+        while actual != inicio:
+            ruta.append(actual)
+            actual = anteriores[actual]
+
+        ruta.append(inicio)
+        ruta.reverse()
+
+        return ruta, distancia[final]
+
+
 

@@ -1,8 +1,8 @@
 [
-    {
+    { 
         "id": "HG235",
         "estado": "creado",
-        "ciudad": "Coatzacoalcos",
+        "ciudad": "Coatzacoalcos", 
         "prioridad": 2,
         "creacion": "08/09/2010"
     },
@@ -38,20 +38,20 @@
         "id": "HG543",
         "estado": "almacenado",
         "ciudad": "veracruz",
-        "prioridad" : 4,
+        "prioridad" : 7,
         "creacion": "01/11/2021"},
     {
         "id": "HG533",
         "estado": "almacenado",
         "ciudad": "veracruz",
-        "prioridad" : 4,
+        "prioridad" : 9,
         "creacion": "01/11/2021"
     },
     {
         "id": "HG523",
         "estado": "almacenado",
         "ciudad": "veracruz",
-        "prioridad" : 4,
+        "prioridad" : 1,
         "creacion": "01/11/2021"
         },
     {

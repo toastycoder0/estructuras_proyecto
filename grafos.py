@@ -16,16 +16,16 @@ class Grafo:
         self.nodo(destino)
         nodo_origen = self.nodos[origen]
         nodo_destino = self.nodos[destino]
-        nodo_origen.conexiones.append((nodo_destino, nodo_origen))
-        nodo_destino.conexiones.append((nodo_origen, nodo_destino))
+        nodo_origen.conexiones.append((nodo_destino, distancia))
+        nodo_destino.conexiones.append((nodo_origen, distancia))
 
-    def conxecciones(self):
+    def conexiones(self):
         for nombre, nodo in self.nodos.items():
             for vecino, distancia in nodo.conxecciones:
                 if nombre < vecino.nombre:
-                    print(f"""
+                    return f"""
 {nombre} - {vecino.nombre} 
-distancia: {distancia} km""")
+distancia: {distancia} km"""
 
     def dijkstra(self, inicio, final):
         if inicio not in self.nodos or final not in self.nodos:

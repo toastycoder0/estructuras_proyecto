@@ -73,5 +73,5 @@ distancia: {distancia} km"""
 
         return ruta, distancia[final]
 
-
+ciudades=["Veracruz", "Puebla", "Coatzacoalcos"]
 

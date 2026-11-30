@@ -1,6 +1,3 @@
-import os
-from matplotlib import plt 
-os.system("cls")
 class Nodo:
     def __init__(self, nombre):
         self.nombre = nombre  

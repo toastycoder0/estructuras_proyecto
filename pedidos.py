@@ -1,5 +1,7 @@
 import json
 from datetime import datetime
+
+
 class Pedidos:
     def __init__(self):
         with open("pedidos.json", "r", encoding="utf-8") as archivo:
@@ -18,7 +20,7 @@ class Pedidos:
 
     def eliminar_pedido(self, id):
         for pedido in self.lista_pedidos:
-            if pedido ["id"] == id:
+            if pedido["id"] == id:
                 self.lista_pedidos.remove(pedido)
                 return "pedido borrado con exito"
         return "Pedido no encontrado"

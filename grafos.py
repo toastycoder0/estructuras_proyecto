@@ -1,7 +1,8 @@
 class Nodo:
     def __init__(self, nombre):
-        self.nombre = nombre  
+        self.nombre = nombre
         self.conexiones = []
+
 
 class Grafo:
     def __init__(self):
@@ -38,7 +39,7 @@ distancia: {distancia} km"""
         distancia[inicio] = 0
         pendientes.append(inicio)
         while pendientes:
-            actual =   min(pendientes, key=lambda x: distancia[x])
+            actual = min(pendientes, key=lambda x: distancia[x])
             pendientes.remove(actual)
 
             if actual == final:
@@ -73,5 +74,5 @@ distancia: {distancia} km"""
 
         return ruta, distancia[final]
 
-ciudades=["Veracruz", "Puebla", "Coatzacoalcos"]
 
+ciudades = ["Veracruz", "Puebla", "Coatzacoalcos"]

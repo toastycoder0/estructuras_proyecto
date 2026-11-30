@@ -1,30 +1,26 @@
-import os 
-os.system("cls")
-class nodoCola(object):
-    info, sig = None, None
+class NodoCola(object):
+
+    def _init_(self):
+        self.sig = None
+        self.info = None
 
 class Queue(object):
-    def __init__(self): #constructor
+    def _init_(self): #constructor
         self.frente = None #no contiene nada en ningun tipo de datos
         self.final = None
         self.tamanio = 0
 
-    def __str__(self):
+    def _str_(self):
         return f"Tamaño: {self.tamanio}"
 
     def cola_vacia(self):
         return self.frente is None
 
-    def en_frente(self):
-        if self.frente is not None:
-            return self.frente.info
-        return None
-
     def obtener_tamanio(self):
         return self.tamanio
 
     def en_colar(self, dato):
-        nodo = nodoCola()   
+        nodo = NodoCola()   
         nodo.info = dato
         nodo.sig = None
         if self.cola_vacia():
@@ -59,29 +55,3 @@ class Queue(object):
         self.frente = None
         self.final = None
         self.tamanio = 0
-#el none reserva todos los tipo de datos para cuando se le asigne algo
-    def mostrar_elementos(self):
-        actual = self.frente
-        if actual is None:
-            print("La cola esta vacia")
-            return
-        while actual is not None:
-            print(f"|{actual.info}|", end="")
-            actual = actual.sig
-
-
-cola1 = Queue()
-cola1.en_colar(3)
-cola1.en_colar(5)
-cola1.en_colar(4)
-print(cola1.cola_vacia())
-print(cola1.en_frente())
-print(cola1.obtener_tamanio())
-cola1.desencolar()
-print(f"Tamaño después de desencolar: {cola1.obtener_tamanio()}")
-print(f"Posición del elemento 5: {cola1.buscar(5)}")
-print(f"Se a limpiado la cola: {cola1.limpiar()}")
-cola1.en_colar(7)
-cola1.en_colar(9)
-cola1.en_colar(2)
-cola1.mostrar_elementos()

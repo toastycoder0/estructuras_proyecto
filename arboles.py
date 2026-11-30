@@ -1,14 +1,16 @@
-import os 
+import os
 import matplotlib.pyplot as plt
 import networkx as nx
 
 os.system("cls")
+
 
 class Nodo:
     def __init__(self, dato):
         self.dato = dato
         self.izquierdo = None
         self.derecho = None
+
 
 class ArbolBinario:
     def __init__(self):
@@ -42,16 +44,16 @@ class ArbolBinario:
             self.obtener_hojas(nodo.izquierdo, hojas)
             self.obtener_hojas(nodo.derecho, hojas)
         return hojas
+
     def nodo_internos(self, nodo, internos=None):
         if internos is None:
-            internos=[]
+            internos = []
         if nodo is not None:
             if nodo.izquierdo is not None or nodo.derecho is not None:
                 internos.append(nodo.dato)
             self.nodo_internos(nodo.izquierdo, internos)
             self.nodo_internos(nodo.derecho, internos)
         return internos
-
 
     def agregar_nodos(self, nodo, grafo):
         if nodo is not None:
@@ -65,4 +67,5 @@ class ArbolBinario:
                 grafo.add_edge(nodo.dato, nodo.derecho.dato)
                 self.agregar_nodos(nodo.derecho, grafo)
 
-prioridades = [2,1,3]
+
+prioridades = [2, 1, 3]

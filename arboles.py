@@ -64,3 +64,5 @@ class ArbolBinario:
             if nodo.derecho is not None:
                 grafo.add_edge(nodo.dato, nodo.derecho.dato)
                 self.agregar_nodos(nodo.derecho, grafo)
+
+prioridades = [2,1,3]

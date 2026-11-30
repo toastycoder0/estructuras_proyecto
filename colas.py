@@ -1,5 +1,3 @@
-import os 
-os.system("cls")
 class NodoCola(object):
 
     def _init_(self):

@@ -4,9 +4,10 @@ class NodoCola(object):
         self.sig = None
         self.info = None
 
+
 class Queue(object):
-    def _init_(self): #constructor
-        self.frente = None #no contiene nada en ningun tipo de datos
+    def _init_(self):  # constructor
+        self.frente = None  # no contiene nada en ningun tipo de datos
         self.final = None
         self.tamanio = 0
 
@@ -20,7 +21,7 @@ class Queue(object):
         return self.tamanio
 
     def en_colar(self, dato):
-        nodo = NodoCola()   
+        nodo = NodoCola()
         nodo.info = dato
         nodo.sig = None
         if self.cola_vacia():
@@ -33,10 +34,10 @@ class Queue(object):
 
     def desencolar(self):
         if self.cola_vacia():
-            return None 
+            return None
         x = self.frente.info
         self.frente = self.frente.sig
-        self.tamanio -=1
+        self.tamanio -= 1
         if self.frente is None:
             self.final = None
         return x

@@ -2,6 +2,7 @@ class Nodo:
     def __init__(self, nombre):
         self.nombre = nombre
         self.conexiones = []
+        self.pedidos = []
 
 
 class Grafo:
@@ -73,6 +74,4 @@ distancia: {distancia} km"""
         ruta.reverse()
 
         return ruta, distancia[final]
-
-
 ciudades = ["Veracruz", "Puebla", "Coatzacoalcos"]

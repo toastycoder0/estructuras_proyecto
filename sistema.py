@@ -1,6 +1,6 @@
 from estructuras.grafos import Grafo
 from pedidos import Pedidos
-from constantes import sucursales, RUTAS
+from constantes import sucursales, RUTAS, PAQUETES_INICIALES
 
 
 def construir_grafo():
@@ -14,3 +14,8 @@ def construir_grafo():
 
 grafo = construir_grafo()
 sistema = Pedidos(grafo)
+
+for paquete in PAQUETES_INICIALES:
+    sistema.crear_pedido(
+        paquete["remitente"], paquete["origen"], paquete["destino"]
+    )

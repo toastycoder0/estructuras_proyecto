@@ -70,6 +70,7 @@ class ArbolBinario:
             if nodo.derecho is not None:
                 grafo.add_edge(nodo.dato, nodo.derecho.dato)
                 self.agregar_nodos(nodo.derecho, grafo)
+
     def agregar_pedidos(self,id, prioridad):
         if prioridad == 1:
             self.raiz.cola.en_colar(id)
@@ -79,13 +80,17 @@ class ArbolBinario:
             self.raiz.derecho.cola.en_colar(id)
         else:
             return False
+        return True
+    
     def obtener_pedidos(self):
         if not self.raiz.izquierdo.cola.cola_vacia():
             return self.raiz.izquierdo.cola.desencolar()
+
         elif not self.raiz.cola.cola_vacia():
             return self.raiz.cola.desencolar()
+
         elif not self.raiz.derecho.cola.cola_vacia():
-            return self.raiz.derecho.cola.desencolar() 
+            return self.raiz.derecho.cola.desencolar()
         return None
 
 

@@ -1,12 +1,14 @@
 
-from colas import Queue
+from arboles import ArbolBinario
 
-cola_pedidos = Queue()
+arbol = ArbolBinario()
 
-cola_pedidos.en_colar("HG235")
-cola_pedidos.en_colar("HG769")
-cola_pedidos.en_colar("HG245")
+arbol.agregar_pedidos("HG235", 2)
+arbol.agregar_pedidos("HG769", 1)
+arbol.agregar_pedidos("HG245", 3)
+arbol.agregar_pedidos("HG532", 1)
 
-pedido = cola_pedidos.desencolar()
-
-print("Pedido extraido:", pedido)
+print(arbol.obtener_pedidos())
+print(arbol.obtener_pedidos())
+print(arbol.obtener_pedidos())
+print(arbol.obtener_pedidos())

@@ -1,17 +1,17 @@
 class NodoCola(object):
 
-    def _init_(self):
+    def __init__(self):
         self.sig = None
         self.info = None
 
 
 class Queue(object):
-    def _init_(self):  # constructor
+    def __init__(self):  # constructor
         self.frente = None  # no contiene nada en ningun tipo de datos
         self.final = None
         self.tamanio = 0
 
-    def _str_(self):
+    def __str__(self):
         return f"Tamaño: {self.tamanio}"
 
     def cola_vacia(self):

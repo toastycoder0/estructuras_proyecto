@@ -1,18 +1,19 @@
-class NodoCola(object):
+class NodoCola:
+
+    def __init__(self, dato):
+        self.info = dato
+        self.sig = None
+
+
+class Cola:
 
     def __init__(self):
-        self.sig = None
-        self.info = None
-
-
-class Queue(object):
-    def __init__(self):  # constructor
-        self.frente = None  # no contiene nada en ningun tipo de datos
+        self.frente = None
         self.final = None
         self.tamanio = 0
 
     def __str__(self):
-        return f"Tamaño: {self.tamanio}"
+        return f"Cola de {self.tamanio} elemento(s)"
 
     def cola_vacia(self):
         return self.frente is None
@@ -21,9 +22,7 @@ class Queue(object):
         return self.tamanio
 
     def en_colar(self, dato):
-        nodo = NodoCola()
-        nodo.info = dato
-        nodo.sig = None
+        nodo = NodoCola(dato)
         if self.cola_vacia():
             self.frente = nodo
             self.final = nodo
@@ -35,12 +34,17 @@ class Queue(object):
     def desencolar(self):
         if self.cola_vacia():
             return None
-        x = self.frente.info
+        dato = self.frente.info
         self.frente = self.frente.sig
         self.tamanio -= 1
         if self.frente is None:
             self.final = None
-        return x
+        return dato
+
+    def ver_frente(self):
+        if self.cola_vacia():
+            return None
+        return self.frente.info
 
     def buscar(self, dato):
         actual = self.frente
@@ -51,6 +55,14 @@ class Queue(object):
             actual = actual.sig
             posicion += 1
         return -1
+
+    def listar(self):
+        elementos = []
+        actual = self.frente
+        while actual is not None:
+            elementos.append(actual.info)
+            actual = actual.sig
+        return elementos
 
     def limpiar(self):
         self.frente = None

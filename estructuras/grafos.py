@@ -26,16 +26,6 @@ class Grafo:
         nodo_origen.conexiones.append((nodo_destino, distancia))
         nodo_destino.conexiones.append((nodo_origen, distancia))
 
-    def listar_rutas(self):
-        rutas = []
-        for nombre, nodo in self.nodos.items():
-            for vecino, distancia in nodo.conexiones:
-                if nombre < vecino.nombre:
-                    rutas.append(
-                        f"{nombre} - {vecino.nombre}: {distancia} km"
-                    )
-        return rutas
-
     def dijkstra(self, inicio, final):
         if inicio not in self.nodos or final not in self.nodos:
             return None, None

@@ -18,9 +18,6 @@ class Cola:
     def cola_vacia(self):
         return self.frente is None
 
-    def obtener_tamanio(self):
-        return self.tamanio
-
     def en_colar(self, dato):
         nodo = NodoCola(dato)
         if self.cola_vacia():
@@ -41,21 +38,6 @@ class Cola:
             self.final = None
         return dato
 
-    def ver_frente(self):
-        if self.cola_vacia():
-            return None
-        return self.frente.info
-
-    def buscar(self, dato):
-        actual = self.frente
-        posicion = 1
-        while actual is not None:
-            if actual.info == dato:
-                return posicion
-            actual = actual.sig
-            posicion += 1
-        return -1
-
     def listar(self):
         elementos = []
         actual = self.frente
@@ -63,8 +45,3 @@ class Cola:
             elementos.append(actual.info)
             actual = actual.sig
         return elementos
-
-    def limpiar(self):
-        self.frente = None
-        self.final = None
-        self.tamanio = 0

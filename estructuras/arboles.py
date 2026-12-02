@@ -47,11 +47,6 @@ class ArbolBinario:
                 actual = actual.derecho
         return False
 
-    def buscar(self, dato):
-        if self.existe(dato):
-            return f"El dato {dato} sí está en el árbol"
-        return f"El dato {dato} no está en el árbol"
-
     def eliminar(self, dato):
         if not self.existe(dato):
             return f"No se pudo eliminar: {dato} no está en el árbol"
@@ -112,21 +107,3 @@ class ArbolBinario:
             self._postorden(nodo.derecho, claves)
             claves.append(self._clave(nodo.dato))
         return claves
-
-    def cargar_en_grafo(self, grafo, nodo=None):
-        if nodo is None:
-            nodo = self.raiz
-        if nodo is not None:
-            grafo.add_node(self._clave(nodo.dato))
-            if nodo.izquierdo is not None:
-                grafo.add_edge(
-                    self._clave(nodo.dato),
-                    self._clave(nodo.izquierdo.dato)
-                )
-                self.cargar_en_grafo(grafo, nodo.izquierdo)
-            if nodo.derecho is not None:
-                grafo.add_edge(
-                    self._clave(nodo.dato),
-                    self._clave(nodo.derecho.dato)
-                )
-                self.cargar_en_grafo(grafo, nodo.derecho)

@@ -57,3 +57,49 @@ class Pedidos:
         pedido["estatus"] = "Entregado"
         self.historial.apilar(pedido)
         return pedido
+
+    def buscar_por_id(self, pedido_id):
+        for nodo in self.grafo.nodos.values():
+            arbol = nodo.arbol
+            for dato in self.pedidos_de(arbol):
+                if dato["id"] == pedido_id:
+                    return dato
+        return None
+
+    def nodo_con_pedido(self, pedido_id):
+        for nombre, nodo in self.grafo.nodos.items():
+            for dato in self.pedidos_de(nodo.arbol):
+                if dato["id"] == pedido_id:
+                    return nombre
+        return None
+
+    def pedidos_de(self, arbol):
+        resultado = []
+        self.recolectar(arbol.raiz, resultado)
+        return resultado
+
+    def recolectar(self, nodo, resultado):
+        if nodo is not None:
+            self.recolectar(nodo.izquierdo, resultado)
+            resultado.append(nodo.dato)
+            self.recolectar(nodo.derecho, resultado)
+
+    def mover_pedido(self, pedido_id):
+        nodo_actual = self.nodo_con_pedido(pedido_id)
+        if nodo_actual is None:
+            return None
+        pedido = self.buscar_por_id(pedido_id)
+        self.grafo.nodos[nodo_actual].arbol.eliminar(pedido_id)
+        ruta, distancia = self.grafo.dijkstra(
+            pedido["origen"], pedido["destino"]
+        )
+        self.grafo.nodos[pedido["destino"]].arbol.insertar(pedido)
+        pedido["estatus"] = "Listo en Destino"
+        pedido["nodo_actual"] = pedido["destino"]
+        return {"pedido": pedido, "ruta": ruta, "distancia": distancia}
+
+    def pedidos_en_nodo(self, nombre):
+        nodo = self.grafo.nodos.get(nombre)
+        if nodo is None:
+            return []
+        return self.pedidos_de(nodo.arbol)

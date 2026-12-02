@@ -6,8 +6,7 @@ class Pedidos:
 
     def __init__(self, grafo):
         self.grafo = grafo
-        self.lista_pedidos = []
-        self.cola_recepcion = Cola()
+        self.cola = Cola()
         self.historial = Pila()
         self.siguiente_id = 1
 
@@ -24,17 +23,16 @@ class Pedidos:
             "estatus": "Recibido",
         }
         self.siguiente_id += 1
-        self.lista_pedidos.append(pedido)
-        self.cola_recepcion.en_colar(pedido)
+        self.cola.en_colar(pedido)
         return pedido
 
     def listar_pendientes(self):
-        return self.cola_recepcion.listar()
+        return self.cola.listar()
 
     def procesar_pedido(self):
-        if self.cola_recepcion.cola_vacia():
+        if self.cola.cola_vacia():
             return None
-        pedido = self.cola_recepcion.desencolar()
+        pedido = self.cola.desencolar()
         ruta, distancia = self.grafo.dijkstra(
             pedido["origen"], pedido["destino"]
         )

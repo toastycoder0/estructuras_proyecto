@@ -25,6 +25,10 @@ def App():
         set_version(version + 1)
         set_creando_nuevo(False)
 
+    def on_procesar_siguiente():
+        sistema.procesar_pedido()
+        set_version(version + 1)
+
     if creando_nuevo:
         return ft.Column(
             expand=True,
@@ -60,17 +64,33 @@ def App():
                         alignment=ft.MainAxisAlignment.SPACE_BETWEEN,
                         controls=[
                             ft.Text(
-                                f"Pedidos ({len(pedidos_pendientes)})",
+                                f"Pedidos pendientes ({len(pedidos_pendientes)})",
                                 size=20,
                                 weight=ft.FontWeight.BOLD,
                             ),
-                            ft.Button(
-                                "Nuevo",
-                                icon=ft.Icons.ADD,
-                                style=ft.ButtonStyle(
-                                    shape=ft.RoundedRectangleBorder(radius=8),
-                                ),
-                                on_click=lambda _: set_creando_nuevo(True),
+                            ft.Row(
+                                spacing=10,
+                                controls=[
+                                    ft.Button(
+                                        "Procesar siguiente",
+                                        icon=ft.Icons.PLAY_ARROW,
+                                        style=ft.ButtonStyle(
+                                            shape=ft.RoundedRectangleBorder(
+                                                radius=8),
+                                        ),
+                                        on_click=on_procesar_siguiente,
+                                    ),
+                                    ft.Button(
+                                        "Nuevo",
+                                        icon=ft.Icons.ADD,
+                                        style=ft.ButtonStyle(
+                                            shape=ft.RoundedRectangleBorder(
+                                                radius=8),
+                                        ),
+                                        on_click=lambda _: set_creando_nuevo(
+                                            True),
+                                    ),
+                                ],
                             ),
                         ],
                     ),

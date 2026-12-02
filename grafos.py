@@ -1,8 +1,10 @@
+from arboles import ArbolBinario
 class Nodo:
     def __init__(self, nombre):
         self.nombre = nombre
         self.conexiones = []
         self.pedidos = []
+        self.arbol = ArbolBinario()
 
 
 class Grafo:
@@ -22,12 +24,15 @@ class Grafo:
         nodo_destino.conexiones.append((nodo_origen, distancia))
 
     def conexiones(self):
+        resultado = ""
         for nombre, nodo in self.nodos.items():
-            for vecino, distancia in nodo.conxecciones:
+            for vecino, distancia in nodo.conexiones:
                 if nombre < vecino.nombre:
-                    return f"""
-{nombre} - {vecino.nombre} 
-distancia: {distancia} km"""
+                    resultado += f"""
+{nombre} - {vecino.nombre}
+Distancia: {distancia} km
+"""
+        return resultado
 
     def dijkstra(self, inicio, final):
         if inicio not in self.nodos or final not in self.nodos:

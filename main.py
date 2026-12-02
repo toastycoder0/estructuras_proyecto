@@ -5,6 +5,7 @@ from ui.tarjetas import ListaDePedidos
 from ui.vistas import SelectorDeVistas
 from ui.formulario import FormularioPedido
 from ui.detalle import PedidoDetalle
+from ui.grafo import GrafoDeSucursales
 
 
 @ft.component
@@ -13,6 +14,7 @@ def App():
     version, set_version = ft.use_state(0)
     pedido_seleccionado, set_pedido_seleccionado = ft.use_state(None)
     creando_nuevo, set_creando_nuevo = ft.use_state(False)
+    nodo_seleccionado, set_nodo_seleccionado = ft.use_state(None)
 
     def on_agregar_pedido(pedido_nuevo):
         sistema.crear_pedido(
@@ -76,6 +78,31 @@ def App():
                 ListaDePedidos(
                     pedidos_pendientes,
                     on_seleccionar=set_pedido_seleccionado,
+                ),
+            ],
+        )
+
+    if vista_actual == vistas[1]:
+        return ft.Column(
+            expand=True,
+            controls=[
+                SelectorDeVistas(
+                    opciones=vistas,
+                    seleccionado=vista_actual,
+                    set_seleccionado=set_vista_actual,
+                ),
+                ft.Container(
+                    padding=ft.Padding.only(left=15, right=15, top=5),
+                    content=ft.Text(
+                        f"Nodo seleccionado: {nodo_seleccionado}"
+                        if nodo_seleccionado else "Selecciona un nodo",
+                        size=16,
+                        weight=ft.FontWeight.W_500,
+                    ),
+                ),
+                GrafoDeSucursales(
+                    nodo_seleccionado=nodo_seleccionado,
+                    on_seleccionar_nodo=set_nodo_seleccionado,
                 ),
             ],
         )

@@ -13,7 +13,6 @@ class Nodo:
         self.cola = Queue()
 
 
-
 class ArbolBinario:
     def __init__(self):
         self.raiz = Nodo(2)
@@ -71,7 +70,7 @@ class ArbolBinario:
                 grafo.add_edge(nodo.dato, nodo.derecho.dato)
                 self.agregar_nodos(nodo.derecho, grafo)
 
-    def agregar_pedidos(self,id, prioridad):
+    def agregar_pedidos(self, id, prioridad):
         if prioridad == 1:
             self.raiz.cola.en_colar(id)
         elif prioridad == 2:
@@ -81,7 +80,7 @@ class ArbolBinario:
         else:
             return False
         return True
-    
+
     def obtener_pedidos(self):
         if not self.raiz.izquierdo.cola.cola_vacia():
             return self.raiz.izquierdo.cola.desencolar()
@@ -92,6 +91,61 @@ class ArbolBinario:
         elif not self.raiz.derecho.cola.cola_vacia():
             return self.raiz.derecho.cola.desencolar()
         return None
+
+    def _existe(self, dato):
+        actual = self.raiz
+        while actual is not None:
+            if dato == actual.dato:
+                return True
+            if dato < actual.dato:
+                actual = actual.izquierdo
+            else:
+                actual = actual.derecho
+        return False
+
+    def buscar(self, dato):
+        if self._existe(dato):
+            return f"El dato {dato} sí está en el árbol"
+        return f"El dato {dato} no está en el árbol"
+
+    def eliminar(self, dato):
+        if not self._existe(dato):
+            return f"No se pudo eliminar: el dato {dato} no existe en el árbol"
+        self.raiz = self._eliminar_recursivo(self.raiz, dato)
+        return f"El dato {dato} se eliminó con éxito"
+
+    def _minimo(self, nodo):
+        while nodo.izquierdo is not None:
+            nodo = nodo.izquierdo
+        return nodo
+
+    def _eliminar_recursivo(self, nodo, dato):
+        if nodo is None:
+            return None
+
+        if dato < nodo.dato:
+            nodo.izquierdo = self._eliminar_recursivo(nodo.izquierdo, dato)
+            return nodo
+
+        if dato > nodo.dato:
+            nodo.derecho = self._eliminar_recursivo(nodo.derecho, dato)
+            return nodo
+
+        # Caso 1: no tiene hijos, solo lo quito
+        if nodo.izquierdo is None and nodo.derecho is None:
+            return None
+
+        # Caso 2: tiene un hijo, lo subo para que ocupe su lugar
+        if nodo.izquierdo is None:
+            return nodo.derecho
+        if nodo.derecho is None:
+            return nodo.izquierdo
+
+        # Caso 3: tiene dos hijos, busco el más chico de la derecha y lo pongo aquí
+        sucesor = self._minimo(nodo.derecho)
+        nodo.dato = sucesor.dato
+        nodo.derecho = self._eliminar_recursivo(nodo.derecho, sucesor.dato)
+        return nodo
 
 
 prioridades = [2, 1, 3]

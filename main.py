@@ -1,35 +1,26 @@
 import flet as ft
-from constantes import valores_de_estatus, vistas, sucursales
+from constantes import vistas, sucursales
+from sistema import sistema
 from ui.tarjetas import ListaDePedidos
 from ui.vistas import SelectorDeVistas
 from ui.formulario import FormularioPedido
-
-pedido_ejemplo = {
-    "id": 1,
-    "remitente": "Jose Antonio",
-    "origen": "Nodo A",
-    "destino": "Nodo B",
-    "estatus": valores_de_estatus[0],
-}
+from ui.detalle import PedidoDetalle
 
 
 @ft.component
 def App():
     vista_actual, set_vista_actual = ft.use_state(vistas[0])
-    pedidos, set_pedidos = ft.use_state([pedido_ejemplo])
+    version, set_version = ft.use_state(0)
     pedido_seleccionado, set_pedido_seleccionado = ft.use_state(None)
     creando_nuevo, set_creando_nuevo = ft.use_state(False)
-    ultimo_id, set_ultimo_id = ft.use_state(1)
 
     def on_agregar_pedido(pedido_nuevo):
-        nuevo_id = ultimo_id + 1
-        pedido_completo = {
-            "id": nuevo_id,
-            **pedido_nuevo,
-            "estatus": valores_de_estatus[0],
-        }
-        set_pedidos([*pedidos, pedido_completo])
-        set_ultimo_id(nuevo_id)
+        sistema.crear_pedido(
+            pedido_nuevo["remitente"],
+            pedido_nuevo["origen"],
+            pedido_nuevo["destino"],
+        )
+        set_version(version + 1)
         set_creando_nuevo(False)
 
     if creando_nuevo:
@@ -44,33 +35,12 @@ def App():
             ],
         )
 
+    pedidos_pendientes = sistema.listar_pendientes()
+
     if pedido_seleccionado is not None:
-        return ft.Column(
-            expand=True,
-            controls=[
-                ft.Container(
-                    padding=20,
-                    content=ft.Column(
-                        controls=[
-                            ft.Button(
-                                "← Volver",
-                                bgcolor=ft.Colors.SURFACE_CONTAINER_HIGHEST,
-                                color=ft.Colors.ON_SURFACE,
-                                style=ft.ButtonStyle(
-                                    shape=ft.RoundedRectangleBorder(radius=8),
-                                ),
-                                on_click=lambda _: set_pedido_seleccionado(
-                                    None),
-                            ),
-                            ft.Text(
-                                f"Pedido {pedido_seleccionado['id']}",
-                                size=24,
-                                weight=ft.FontWeight.BOLD,
-                            ),
-                        ]
-                    ),
-                )
-            ],
+        return PedidoDetalle(
+            pedido=pedido_seleccionado,
+            on_volver=lambda: set_pedido_seleccionado(None),
         )
 
     if vista_actual == vistas[0]:
@@ -88,7 +58,7 @@ def App():
                         alignment=ft.MainAxisAlignment.SPACE_BETWEEN,
                         controls=[
                             ft.Text(
-                                f"Pedidos ({len(pedidos)})",
+                                f"Pedidos ({len(pedidos_pendientes)})",
                                 size=20,
                                 weight=ft.FontWeight.BOLD,
                             ),
@@ -104,7 +74,7 @@ def App():
                     ),
                 ),
                 ListaDePedidos(
-                    pedidos,
+                    pedidos_pendientes,
                     on_seleccionar=set_pedido_seleccionado,
                 ),
             ],

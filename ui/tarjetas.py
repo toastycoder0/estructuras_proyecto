@@ -54,8 +54,12 @@ def ListaDePedidos(pedidos, on_seleccionar=None):
         )
 
     return ft.Container(
+        expand=True,
         padding=15,
         content=ft.Column(
-            controls=tarjetas
-        )
+            expand=True,
+            spacing=10,
+            scroll=ft.ScrollMode.AUTO,
+            controls=tarjetas,
+        ),
     )

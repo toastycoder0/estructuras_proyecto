@@ -1,106 +1,169 @@
 [
-    { 
-        "id": "HG235",
-        "estado": "creado",
-        "ciudad": "Coatzacoalcos", 
-        "prioridad": 2,
-        "creacion": "08/09/2010"
+    {
+        "Id": "HG001",
+        "Ciudad": "Veracruz",
+        "Boca del Río": 12,
+        "Alvarado": 68,
+        "Xalapa": 101,
+        "Córdoba": 114,
+        "Tierra Blanca": 101,
+        "Ciudad de México": 389
     },
     {
-        "id": "HG769",
-        "estado": "almacenado",
-        "ciudad": "Minatitlan",
-        "prioridad": 1,
-        "creacion": "10/11/2020"
+        "Id": "HG002",
+        "Ciudad": "Boca del Río",
+        "Veracruz": 12,
+        "Alvarado": 60
     },
     {
-        "id": "HG245",
-        "estado" : "almacenado",
-        "ciudad" : "puebla",
-        "prioridad": 5,
-        "creacion" :"20/10/2021"
+        "Id": "HG003",
+        "Ciudad": "Alvarado",
+        "Veracruz": 68,
+        "Boca del Río": 60,
+        "San Andrés Tuxtla": 100
     },
     {
-        "id": "HG643",
-        "estado" : "almacenado",
-        "ciudad" : "mexico",
-        "prioridad" : 1,
-        "creacion" :"30/10/2021"
+        "Id": "HG004",
+        "Ciudad": "Xalapa",
+        "Veracruz": 101,
+        "Coatepec": 10,
+        "Perote": 50,
+        "Martínez de la Torre": 119
     },
     {
-        "id": "HG532",
-        "estado": "almacenado",
-        "ciudad": "veracruz",
-        "prioridad" : 4,
-        "creacion": "01/11/2021"
+        "Id": "HG005",
+        "Ciudad": "Coatepec",
+        "Xalapa": 10
     },
     {
-        "id": "HG543",
-        "estado": "almacenado",
-        "ciudad": "veracruz",
-        "prioridad" : 7,
-        "creacion": "01/11/2021"},
-    {
-        "id": "HG533",
-        "estado": "almacenado",
-        "ciudad": "veracruz",
-        "prioridad" : 9,
-        "creacion": "01/11/2021"
+        "Id": "HG006",
+        "Ciudad": "Córdoba",
+        "Veracruz": 114,
+        "Orizaba": 19,
+        "Puebla": 176
     },
     {
-        "id": "HG523",
-        "estado": "almacenado",
-        "ciudad": "veracruz",
-        "prioridad" : 1,
-        "creacion": "01/11/2021"
-        },
-    {
-        "id": "HG439",
-        "estado": "almacenado",
-        "ciudad" : "Queretaro",
-        "prioridad": 4,
-        "creacion": "10/11/2021"
+        "Id": "HG007",
+        "Ciudad": "Orizaba",
+        "Córdoba": 19,
+        "Puebla": 130
     },
     {
-        "id": "HF521",
-        "estado" : "almacenado",
-        "ciudad" : "san luis potosi",
-        "prioridad" : 2,
-        "creacion" : "12/11/2021"
+        "Id": "HG008",
+        "Ciudad": "Perote",
+        "Xalapa": 50,
+        "Puebla": 125,
+        "Ciudad de México": 250
     },
     {
-        "id" : "HF235",
-        "estado" : "almacenado",
-        "ciudad" : "california",
-        "prioridad": 1,
-        "creacion" : "16/11/2021"
+        "Id": "HG009",
+        "Ciudad": "Tierra Blanca",
+        "Veracruz": 101,
+        "Tuxtepec": 140
     },
     {
-        "id" : "HF387",
-        "estado" : "almacenado",
-        "ciudad" : "chihuahua",
-        "prioridad": 7,
-        "creacion": "18/11/2021"
+        "Id": "HG010",
+        "Ciudad": "San Andrés Tuxtla",
+        "Alvarado": 100,
+        "Catemaco": 30
     },
     {
-        "id" : "HF918",
-        "estado" : "almacenado",
-        "ciudad" : "monterrey",
-        "prioridad" : 6,
-        "creacion" : "20/11/2021"
-    }, 
-    {
-        "id" : "HT581",
-        "estado" : "almacenado",
-        "ciudad": "villahermosa",
-        "prioridad": 4,
-        "creacion" : "21/11/2021"
+        "Id": "HG011",
+        "Ciudad": "Catemaco",
+        "San Andrés Tuxtla": 30,
+        "Acayucan": 80
     },
     {
-        "id": "HT012",
-        "estado" : "almacenado",
-        "ciudad" : "aguascaliente",
-        "prioridad": 9,
-        "creacion": "30/11/2021"
+        "Id": "HG012",
+        "Ciudad": "Martínez de la Torre",
+        "Xalapa": 119,
+        "Poza Rica": 101
+    },
+    {
+        "Id": "HG013",
+        "Ciudad": "Papantla",
+        "Poza Rica": 24,
+        "Tuxpan": 55
+
+    },
+    {
+        "Id": "HG014",
+        "Ciudad": "Poza Rica",
+        "Martínez de la Torre": 101,
+        "Papantla": 24,
+        "Tuxpan": 61,
+        "Huauchinango": 130
+    },
+    {
+        "Id": "HG015",
+        "Ciudad": "Acayucan",
+        "Catemaco": 80,
+        "Minatitlán": 35
+    },
+    {
+        "Id": "HG016",
+        "Ciudad": "Tuxpan",
+        "Poza Rica": 61,
+        "Papantla": 55
+    },
+    {
+        "Id": "HG017",
+        "Ciudad": "Minatitlán",
+        "Acayucan": 35,
+        "Coatzacoalcos": 20
+    },
+    {
+        "Id": "HG018",
+        "Ciudad": "Coatzacoalcos",
+        "Minatitlán": 20,
+        "Villahermosa": 170
+    },
+    {
+        "Id": "HG019",
+        "Ciudad": "Huauchinango",
+        "Poza Rica": 130,
+        "Puebla": 150,
+        "Ciudad de México": 160
+    },
+    {
+        "Id": "HG020",
+        "Ciudad": "Puebla",
+        "Córdoba": 176,
+        "Orizaba": 130,
+        "Perote": 125,
+        "Huauchinango": 150,
+        "Tehuacán": 130,
+        "Ciudad de México": 135
+    },
+    {
+        "Id": "HG021",
+        "Ciudad": "Tehuacán",
+        "Puebla": 130,
+        "Oaxaca de Juárez": 230
+    },
+    {
+        "Id": "HG022",
+        "Ciudad": "Tuxtepec",
+        "Tierra Blanca": 140,
+        "Oaxaca de Juárez": 140
+    },
+    {
+        "Id": "HG023",
+        "Ciudad": "Oaxaca de Juárez",
+        "Tuxtepec": 140,
+        "Tehuacán": 230
+    },
+    {
+        "Id": "HG024",
+        "Ciudad": "Villahermosa",
+        "Coatzacoalcos": 170
+    },
+    {
+        "Id": "HG025",
+        "Ciudad": "Ciudad de México",
+        "Veracruz": 389,
+        "Perote": 250,
+        "Huauchinango": 160,
+        "Puebla": 135
     }
 ]

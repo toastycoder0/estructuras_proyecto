@@ -1,8 +1,9 @@
 import flet as ft
+from ui.grafo import GrafoDeSucursales
 
 
 @ft.component
-def PedidoDetalle(pedido, on_volver):
+def PedidoDetalle(pedido, on_volver, ruta=None, distancia=None):
     def campo(icono, etiqueta, valor):
         return ft.Row(
             alignment=ft.MainAxisAlignment.SPACE_BETWEEN,
@@ -23,10 +24,13 @@ def PedidoDetalle(pedido, on_volver):
             ],
         )
 
+    ruta_texto = " → ".join(ruta) if ruta else None
+
     return ft.Container(
         expand=True,
         padding=20,
         content=ft.Column(
+            scroll=ft.ScrollMode.AUTO,
             spacing=20,
             controls=[
                 ft.Button(
@@ -63,7 +67,7 @@ def PedidoDetalle(pedido, on_volver):
                                 campo(
                                     ft.Icons.LOCAL_SHIPPING,
                                     "Ruta",
-                                    f"{pedido['origen']}  →  {pedido['destino']}",
+                                    ruta_texto or f"{pedido['origen']}  →  {pedido['destino']}",
                                 ),
                                 campo(
                                     ft.Icons.PLACE,
@@ -80,10 +84,21 @@ def PedidoDetalle(pedido, on_volver):
                                     "Estatus",
                                     pedido["estatus"],
                                 ),
+                                *([campo(
+                                    ft.Icons.ROUTE,
+                                    "Distancia total",
+                                    f"{distancia} km",
+                                )] if distancia is not None else []),
                             ],
                         ),
                     ),
                 ),
+                *([ft.Text(
+                    "Recorrido óptimo",
+                    size=18,
+                    weight=ft.FontWeight.BOLD,
+                ),
+                   GrafoDeSucursales(ruta_destacada=ruta)] if ruta else []),
             ],
         ),
     )
